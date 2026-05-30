@@ -1,4 +1,11 @@
 #include "Token.hpp"
+#include "Value.hpp"
+
+#include <cstdint>
+#include <optional>
+#include <ostream>
+#include <string>
+#include <utility>
 
 namespace plox
 {
@@ -10,7 +17,7 @@ namespace plox
 	{
 	}
 
-	std::ostream& Token::operator<<(std::ostream& out, const Token& token) const
+	static auto operator<<(std::ostream& out, const Token& token) -> std::ostream&
 	{
 		return out << to_string(token.get_type()) << " " << token.get_lexeme() << " " << token.get_literal().value_or("");
 	}

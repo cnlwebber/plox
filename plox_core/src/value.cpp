@@ -1,6 +1,9 @@
 #include "Value.hpp"
 
 #include <format>
+#include <string>
+#include <variant>
+#include <ostream> // build fails without this ty resharper
 
 namespace plox
 {
@@ -16,7 +19,7 @@ namespace plox
 	}
 
 	// uses visitor pattern to stringify literal variant as per type
-	std::ostream& operator<<(std::ostream& out, const literal& the_literal)
+	auto operator<<(std::ostream& out, const literal& the_literal) -> std::ostream&
 	{
 		const auto visitor = Overloads{
 			[](const std::monostate&) { return std::string("nil"); },

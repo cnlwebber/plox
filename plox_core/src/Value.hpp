@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <variant>
+#include <iosfwd>
 
 
 namespace plox
@@ -9,5 +10,5 @@ namespace plox
 	using literal = std::variant<std::monostate, std::string, double, bool>;
 
 	// replaces Java toString()
-	std::ostream& operator<<(std::ostream& out, const literal& the_literal);
+	auto operator<<(std::ostream& out, const literal& the_literal) -> std::ostream&;
 }

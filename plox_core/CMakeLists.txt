@@ -1,7 +1,7 @@
 add_library(plox_core
 	"src/scanner.cpp"
 	"src/value.cpp"
-	"src/token.cpp")
+	"src/token.cpp" )
 
 target_include_directories(plox_core PUBLIC
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

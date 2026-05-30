@@ -1,12 +1,8 @@
-﻿// plox-cli.cpp : Defines the entry point for the application.
-//
+﻿// main.cpp : Defines the entry point for the application.
 
-#include <iostream>
-#include <ostream>
-#include <fstream>
 
-int main()
+auto main() -> int
 {
-	std::cout << "Hello CMake.\n";
+	// define 
 	return 0;
 }

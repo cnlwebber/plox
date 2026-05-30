@@ -1,12 +1,11 @@
-
 // ReSharper disable CppClangTidyClangDiagnosticPadded
 #pragma once
 
 #include "Value.hpp"
 
 #include <cstdint>
-#include <iosfwd>
 #include <optional>
+#include <string>
 
 namespace plox
 {
@@ -33,51 +32,51 @@ namespace plox
 		END_OF_FILE
 	};
 
-	inline const char* to_string(token_type e)
+	inline auto to_string(const token_type e) -> const char*
 	{
 		switch (e)
 		{
-		case token_type::LEFT_PAREN: return "LEFT_PAREN";
-		case token_type::RIGHT_PAREN: return "RIGHT_PAREN";
-		case token_type::LEFT_BRACE: return "LEFT_BRACE";
-		case token_type::RIGHT_BRACE: return "RIGHT_BRACE";
-		case token_type::COMMA: return "COMMA";
-		case token_type::DOT: return "DOT";
-		case token_type::MINUS: return "MINUS";
-		case token_type::PLUS: return "PLUS";
-		case token_type::SEMICOLON: return "SEMICOLON";
-		case token_type::SLASH: return "SLASH";
-		case token_type::STAR: return "STAR";
-		case token_type::BANG: return "BANG";
-		case token_type::BANG_EQUAL: return "BANG_EQUAL";
-		case token_type::EQUAL: return "EQUAL";
-		case token_type::EQUAL_EQUAL: return "EQUAL_EQUAL";
-		case token_type::GREATER: return "GREATER";
-		case token_type::GREATER_EQUAL: return "GREATER_EQUAL";
-		case token_type::LESS: return "LESS";
-		case token_type::LESS_EQUAL: return "LESS_EQUAL";
-		case token_type::IDENTIFIER: return "IDENTIFIER";
-		case token_type::STRING: return "STRING";
-		case token_type::NUMBER: return "NUMBER";
-		case token_type::AND: return "AND";
-		case token_type::CLASS: return "CLASS";
-		case token_type::ELSE: return "ELSE";
-		case token_type::FALSE: return "FALSE";
-		case token_type::FUN: return "FUN";
-		case token_type::FOR: return "FOR";
-		case token_type::IF: return "IF";
-		case token_type::NIL: return "NIL";
-		case token_type::OR: return "OR";
-		case token_type::PRINT: return "PRINT";
-		case token_type::RETURN: return "RETURN";
-		case token_type::SUPER: return "SUPER";
-		case token_type::THIS: return "THIS";
-		case token_type::TRUE: return "TRUE";
-		case token_type::VAR: return "VAR";
-		case token_type::WHILE: return "WHILE";
-		case token_type::END_OF_FILE: return "END_OF_FILE";
-		default: return "unknown"; // NOLINT(clang-diagnostic-covered-switch-default)
+		case token_type::LEFT_PAREN: return "left_paren";
+		case token_type::RIGHT_PAREN: return "right_paren";
+		case token_type::LEFT_BRACE: return "left_brace";
+		case token_type::RIGHT_BRACE: return "right_brace";
+		case token_type::COMMA: return "comma";
+		case token_type::DOT: return "dot";
+		case token_type::MINUS: return "minus";
+		case token_type::PLUS: return "plus";
+		case token_type::SEMICOLON: return "semicolon";
+		case token_type::SLASH: return "slash";
+		case token_type::STAR: return "star";
+		case token_type::BANG: return "bang";
+		case token_type::BANG_EQUAL: return "bang_equal";
+		case token_type::EQUAL: return "equal";
+		case token_type::EQUAL_EQUAL: return "equal_equal";
+		case token_type::GREATER: return "greater";
+		case token_type::GREATER_EQUAL: return "greater_equal";
+		case token_type::LESS: return "less";
+		case token_type::LESS_EQUAL: return "less_equal";
+		case token_type::IDENTIFIER: return "identifier";
+		case token_type::STRING: return "string";
+		case token_type::NUMBER: return "number";
+		case token_type::AND: return "and";
+		case token_type::CLASS: return "class";
+		case token_type::ELSE: return "else";
+		case token_type::FALSE: return "false";
+		case token_type::FUN: return "fun";
+		case token_type::FOR: return "for";
+		case token_type::IF: return "if";
+		case token_type::NIL: return "nil";
+		case token_type::OR: return "or";
+		case token_type::PRINT: return "print";
+		case token_type::RETURN: return "return";
+		case token_type::SUPER: return "super";
+		case token_type::THIS: return "this";
+		case token_type::TRUE: return "true";
+		case token_type::VAR: return "var";
+		case token_type::WHILE: return "while";
+		case token_type::END_OF_FILE: return "end_of_file";
 		}
+		return "";
 	}
 
 
@@ -89,28 +88,26 @@ namespace plox
 		std::uint32_t m_line;
 
 	public:
-		Token(const token_type type, std::string lexeme, std::optional<literal> the_literal, const std::uint32_t line);
+		Token(token_type type, std::string lexeme, std::optional<literal> the_literal, std::uint32_t line);
 
-		[[nodiscard]] const token_type& get_type() const
+		[[nodiscard]] auto get_type() const -> const token_type&
 		{
 			return m_type;
 		}
 
-		[[nodiscard]] const std::string& get_lexeme() const
+		[[nodiscard]] auto get_lexeme() const -> const std::string&
 		{
 			return m_lexeme;
 		}
 
-		[[nodiscard]] const std::optional<literal>& get_literal() const
+		[[nodiscard]] auto get_literal() const -> const std::optional<literal>&
 		{
 			return m_literal;
 		}
 
-		[[nodiscard]] std::uint32_t get_line() const
+		[[nodiscard]] auto get_line() const -> std::uint32_t
 		{
 			return m_line;
 		}
-
-		std::ostream& operator<<(std::ostream& out, const Token& token) const;
 	};
 }
